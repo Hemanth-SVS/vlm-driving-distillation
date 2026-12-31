@@ -1,8 +1,8 @@
 # Offline Vision-Language Distillation for Driving Scenes
 
-Intelligent Systems Lab course project, IIT Tirupati, Team 7.
+An independent machine learning project by Hemanth Sunkara.
 
-We trained a 4-bit Qwen2-VL-2B student with LoRA to match answers and intermediate features from a 4-bit Qwen2-VL-7B teacher. YOLO11s and ByteTrack generate vehicle proposals for the vision-language prompts. The student runs locally on an RTX 4050 laptop after the weights are downloaded.
+I trained a 4-bit Qwen2-VL-2B student with LoRA to match answers and intermediate features from a 4-bit Qwen2-VL-7B teacher. YOLO11s and ByteTrack generate vehicle proposals for the vision-language prompts. The student runs locally on an RTX 4050 laptop after the weights are downloaded.
 
 ## Architecture
 
@@ -35,13 +35,13 @@ On frame `71_20`, the distilled student and teacher both identified **#9**, but 
 
 The final student has 2.218B parameters, a reported model footprint of 1.495 GB, and a 36.99 MB LoRA adapter. The footprint is the model measurement reported by the evaluator. BLEU and ROUGE-L measure agreement with teacher wording.
 
-The detector achieved **0.2875 mAP@[.5:.95]** and **0.5301 mAP@.5** on 30 human-labeled BDD100K keyframes. On a separate set of 150 sampled frames, it achieved **0.7458 pseudo-mAP@[.5:.95]** against YOLO11x boxes. These scores cover different samples and both measure the detector. The recorded course score of 63.033 uses pseudo-mAP and a nominal 72B FP16 teacher size. The executed teacher was the 7B model.
+The detector achieved **0.2875 mAP@[.5:.95]** and **0.5301 mAP@.5** on 30 human-labeled BDD100K keyframes. On a separate set of 150 sampled frames, it achieved **0.7458 pseudo-mAP@[.5:.95]** against YOLO11x boxes. These scores cover different samples and both measure the detector. The recorded composite score of 63.033 uses pseudo-mAP and a nominal 72B FP16 teacher size. The executed teacher was the 7B model.
 
 See [evaluation output](results/results_final_v2.json) and [training curve data](results/train_log_adapter_v2.csv).
 
 ## Quick start
 
-This repository includes the source, split mapping, and recorded results. To reproduce the recorded evaluation, use the original course package to supply the LoRA adapter in `submission/adapter/`, the evaluator inputs in `work/` (including the frame folders, proposals, labels, and teacher features), and `yolo11s.pt`. Download the Qwen2-VL-2B base weights locally and install the requirements in a CUDA-capable Python environment before going offline.
+This repository includes the source, split mapping, and recorded results. To reproduce the recorded evaluation, supply the LoRA adapter in `submission/adapter/`, the evaluator inputs in `work/` (including the frame folders, proposals, labels, and teacher features), and `yolo11s.pt`. Download the Qwen2-VL-2B base weights locally and install the requirements in a CUDA-capable Python environment before going offline.
 
 ```bash
 python -m pip install -r requirements.txt

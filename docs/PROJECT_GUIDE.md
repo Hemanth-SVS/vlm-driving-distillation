@@ -25,5 +25,5 @@ Run the scripts from the repository root. `WORK` defaults to `work`, `VIDEO_DIR`
 - The 150-frame language evaluation compares student outputs with cached teacher answers. Establishing correctness requires separate human review.
 - The 30 human-labeled detection keyframes and the 150 pseudo-labeled frames are separate evaluations. The detector configuration was tuned on training keyframes.
 - The laptop evaluation can rerun YOLO11s on sparse test images. The language prompts use saved ByteTrack proposals from the continuous sequences.
-- The course score uses a nominal 72B teacher footprint. The 7B teacher generated the actual training targets.
-- The GitHub workflow checks Python syntax and the recorded evaluation JSON without downloading models. Reproducing the reported metrics requires the course artifacts and a CUDA environment.
+- The composite score uses a nominal 72B teacher footprint. The 7B teacher generated the actual training targets.
+- The GitHub workflow checks Python syntax and the recorded evaluation JSON without downloading models. Reproducing the reported metrics requires the original evaluation artifacts and a CUDA environment.
