@@ -1,0 +1,13 @@
+torch==2.6.0
+transformers==4.51.3
+peft==0.22.0
+bitsandbytes==0.50.2
+ultralytics==8.4.225
+huggingface-hub==0.36.2
+torchmetrics
+sacrebleu
+rouge-score
+Pillow
+opencv-python
+numpy
+pycocotools
